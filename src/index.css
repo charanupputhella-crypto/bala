@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-vt: 'VT323', monospace;
+  --color-cyan: #00ffff;
+  --color-magenta: #ff00ff;
+}
+
+body {
+  background-color: #050505;
+  color: var(--color-cyan);
+  font-family: var(--font-vt);
+  margin: 0;
+  overflow-x: hidden;
+  letter-spacing: 0.1em;
+}
+
+.container-glitch {
+  border: 2px solid var(--color-cyan);
+  box-shadow: -4px 4px 0 var(--color-magenta);
+  background-color: rgba(5, 5, 5, 0.9);
+  position: relative;
+}
+
+.btn-glitch {
+  background-color: transparent;
+  border: 2px solid var(--color-cyan);
+  color: var(--color-cyan);
+  box-shadow: 2px 2px 0 var(--color-magenta);
+  text-transform: uppercase;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.1s;
+}
+
+.btn-glitch:hover {
+  background-color: var(--color-cyan);
+  color: #050505;
+  box-shadow: -2px -2px 0 var(--color-magenta);
+  transform: translate(2px, 2px);
+}
+
+.btn-glitch:active {
+  background-color: var(--color-magenta);
+  color: #050505;
+  border-color: var(--color-magenta);
+  box-shadow: 0 0 0 var(--color-cyan);
+  transform: translate(4px, 4px);
+}
+
+.scanlines {
+  position: fixed;
+  top: 0; left: 0; 
+  width: 100vw; height: 100vh;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0),
+    rgba(255,255,255,0) 50%,
+    rgba(0,255,255,0.05) 50%,
+    rgba(0,255,255,0.1)
+  );
+  background-size: 100% 6px;
+  z-index: 9000;
+  animation: panScroll 10s linear infinite;
+}
+
+@keyframes panScroll {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 100%; }
+}
+
+.static-noise {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  pointer-events: none;
+  opacity: 0.15;
+  z-index: 8999;
+  background-image: repeating-radial-gradient(circle at 17% 32%, var(--color-magenta), transparent 10%), 
+                    repeating-radial-gradient(circle at 60% 70%, var(--color-cyan), transparent 10%);
+  background-size: 8px 8px;
+}
+
+.glitch-text {
+  position: relative;
+  display: inline-block;
+}
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0.8;
+  pointer-events: none;
+}
+.glitch-text::before {
+  color: var(--color-cyan);
+  z-index: -1;
+  left: 2px;
+  animation: glitch-anim-1 2s infinite cubic-bezier(0.25, 0.46, 0.45, 0.94) both alternate;
+}
+.glitch-text::after {
+  color: var(--color-magenta);
+  z-index: -2;
+  left: -2px;
+  animation: glitch-anim-2 2.5s infinite cubic-bezier(0.25, 0.46, 0.45, 0.94) both alternate;
+}
+
+@keyframes glitch-anim-1 {
+  0% { clip-path: inset(20% 0 80% 0); transform: translate(-2px, 1px); }
+  20% { clip-path: inset(60% 0 10% 0); transform: translate(2px, -1px); }
+  40% { clip-path: inset(40% 0 50% 0); transform: translate(-2px, 2px); }
+  60% { clip-path: inset(80% 0 5% 0); transform: translate(2px, -2px); }
+  80% { clip-path: inset(10% 0 70% 0); transform: translate(-1px, 1px); }
+  100% { clip-path: inset(30% 0 50% 0); transform: translate(1px, -1px); }
+}
+
+@keyframes glitch-anim-2 {
+  0% { clip-path: inset(10% 0 60% 0); transform: translate(2px, -1px); }
+  20% { clip-path: inset(80% 0 5% 0); transform: translate(-2px, 2px); }
+  40% { clip-path: inset(30% 0 20% 0); transform: translate(2px, -2px); }
+  60% { clip-path: inset(50% 0 30% 0); transform: translate(-2px, 1px); }
+  80% { clip-path: inset(5% 0 80% 0); transform: translate(1px, -1px); }
+  100% { clip-path: inset(40% 0 10% 0); transform: translate(-1px, 1px); }
+}
+
+.screen-tear {
+  animation: tear 4s infinite step-end;
+}
+
+@keyframes tear {
+  0% { transform: translateX(0); }
+  10% { transform: translateX(10px) skewX(20deg); }
+  12% { transform: translateX(0); }
+  14% { transform: translateX(-5px) skewX(-10deg); }
+  15% { transform: translateX(0); }
+  100% { transform: translateX(0); }
+}
